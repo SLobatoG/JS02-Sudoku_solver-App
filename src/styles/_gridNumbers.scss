@@ -1,0 +1,26 @@
+@use 'variables';
+
+#numbersRow {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: variables.$font-size;
+  user-select: none;
+  span {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .numberCellOn {
+    color: black;
+  }
+  .numberCellOff {
+    color: white;
+  }
+}

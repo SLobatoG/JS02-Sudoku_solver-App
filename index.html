@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sudoku solver</title>
+  </head>
+  <body>
+    <h1>Sudoku solver</h1>
+    <div id="game">
+      <!-- Selector de dificultad -->
+      <label for="difficulty">Dificultad:</label>
+      <select id="difficulty">
+        <option value="easy">Fácil</option>
+        <option value="medium" selected>Media</option>
+        <option value="hard">Difícil</option>
+      </select>
+      <!-- Credenciales jugador -->
+      <div id="player">
+        <span>Jugador:</span>
+        <span id="jugadorIniciales"></span>
+      </div>
+      <!-- Tiempo partida -->
+      <span id="time">00:00</span>
+    </div>
+    <!-- Tablero sudoku -->
+    <div id="grid"></div>
+    <div id="controls">
+      <!-- Botón iniciar sudoku -->
+      <button id="startBtn">Iniciar</button>
+      <!-- Botón completar sudoku --><!-- Botón oculto al jugador permanentemente -->
+      <button id="solvertBtn">Completar</button>
+      <!-- Botón validar sudoku -->
+      <button id="validateBtn">Validar</button>
+      <!-- Botón limpiar sudoku -->
+      <button id="delBtn">Limpiar</button>
+    </div>
+    <div id="options">
+      <label id="numRestantes">
+        <!-- Mostrar números restantes -->
+        <input type="checkbox" id="toggleCompleted">
+        <span>Números restantes</span>
+      </label>
+      <label id="showErrors">
+        <!-- Mostrar errores -->
+        <input type="checkbox" id="toggleValidation">
+        <span>Mostrar errores</span>
+      </label>
+    </div>
+    <div id="numbersRow"></div>
+    <div id="messages"></div>
+    <div id="ranking"></div>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

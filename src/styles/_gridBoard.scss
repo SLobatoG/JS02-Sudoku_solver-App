@@ -1,0 +1,49 @@
+@use 'variables';
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(9, variables.$cell-size);
+  grid-template-rows: repeat(9, variables.$cell-size);
+  justify-content: center;
+  margin: 20px auto;
+}
+#grid input {
+  width: variables.$cell-size;
+  height: variables.$cell-size;
+  text-align: center;
+  font-size: 18px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid variables.$primary-color;
+  // Borde exterior fila 1
+  &:nth-child(-n + 9) {
+    border-top: 2px solid variables.$border-color;
+  }
+  // Borde exterior fila 9
+  &:nth-child(n + 73) {
+    border-bottom: 2px solid variables.$border-color;
+  }
+  // Borde exterior columna 1
+  &:nth-child(9n + 1) {
+    border-left: 2px solid variables.$border-color;
+  }
+  // Borde exterior columna 9
+  &:nth-child(9n) {
+    border-right: 2px solid variables.$border-color;
+  }
+  // Bordes intermedios verticales
+  &:nth-child(3n):not(:nth-child(9n)) {
+    border-right: 2px solid variables.$border-color;
+  }
+  // Bordes intermedios horizontales
+  &:nth-child(n + 19):nth-child(-n + 27),
+  &:nth-child(n + 46):nth-child(-n + 54) {
+    border-bottom: 2px solid variables.$border-color;
+  }
+  // Revisor de errores
+  &.error {
+/*     border: 2px solid red; */
+    background-color: hsl(0, 100%, 95%);
+    color: red;
+  }
+}

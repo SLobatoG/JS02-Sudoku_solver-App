@@ -1,0 +1,28 @@
+@use 'variables';
+
+#game, #controls, #options {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+#game, #game select#difficulty, #controls button, label {
+    font-size: variables.$font-size;
+}
+#difficulty, #player, #time, label:not(:first-of-type) {
+    margin: 10px;
+}
+#game {
+    height: 18px;
+    select#difficulty {
+        min-width: 81px;
+    }
+}
+#controls {
+    gap: 8px;
+    button {
+        width: 84px;
+        height: 30px;
+        padding: 0;
+    }
+}
